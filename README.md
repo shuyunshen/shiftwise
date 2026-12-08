@@ -1,32 +1,66 @@
-# React + TypeScript + Vite
+# ShiftWise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Work Smarter. Plan Better.**
 
-Currently, two official plugins are available:
+ShiftWise is a full-stack workforce scheduling and decision support application designed to help students and part-time employees manage work schedules, track weekly hours, and estimate earnings.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Demo
 
-## React Compiler
+https://shuyunshen.github.io/shiftwise/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- **User Authentication:** Secure sign-in through GitHub OAuth.
+- **Shift Management:** Add, edit, and delete work shifts, including unpaid breaks.
+- **Weekly Dashboard:** Track total working hours, estimated earnings, and remaining available hours.
+- **Customizable Settings:** Adjust the weekly working-hour limit and the starting day of the workweek.
+- **Shift Simulator:** Evaluate how an additional shift would affect weekly hours and estimated earnings before committing to it.
+- **Persistent Storage:** Save and retrieve personal shift records through Supabase.
+- **Week Navigation:** Review previous and upcoming workweeks.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Technology Stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript, CSS |
+| Build Tool | Vite |
+| Backend | Supabase |
+| Database | PostgreSQL |
+| Authentication | GitHub OAuth |
+| Deployment | GitHub Pages |
+| CI/CD | GitHub Actions |
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project Motivation
+
+ShiftWise was inspired by the real-world challenges of balancing academic responsibilities with part-time employment. The application combines schedule management, quantitative analysis, and what-if simulation to support informed scheduling decisions.
+
+## Getting Started
+
+1. Clone the repository.
+2. Install dependencies using `npm install`.
+3. Create a `.env.local` file with the following environment variables:
+
+   ```
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+   ```
+
+4. Configure the Supabase database and GitHub OAuth authentication.
+5. Start the development server using `npm run dev`.
+
+## Limitations
+
+- Earnings are estimates before taxes and do not account for overtime premiums.
+- Overnight shifts are assigned to their starting date.
+- Custom scheduling settings are not currently persisted.
+- Weekly hour limits are planning tools rather than legal compliance guarantees.
+
+## Author
+
+Shuyun Shen
+
+University of South Dakota
+
+Computer Science & Mathematics
+
+Developed as a final project for Rich Internet Applications.
